@@ -1,0 +1,175 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:           #daeaf5;
+  --btn-bg:       #e4f0f9;
+  --shadow-light: rgba(255, 255, 255, 0.90);
+  --shadow-dark:  rgba(163, 195, 215, 0.70);
+  --text:         #7aaed4;
+  --accent:       #4ecdc4;
+  --font:         'Poppins', sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+/* ── BASE BUTTON ── */
+.btn {
+  position: relative;
+  overflow: hidden;
+  width: 200px;
+  height: 56px;
+  border: none;
+  border-radius: 50px;
+  background: var(--btn-bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+
+  transition:
+    box-shadow 0.25s ease,
+    transform  0.15s ease;
+}
+
+.btn__text {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.2s ease;
+}
+
+/* ── RIPPLE ELEMENT ── */
+.btn__ripple {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%) scale(0);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2.5px solid var(--accent);
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+
+/* inner dot */
+.btn__ripple::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transition: none;
+}
+
+/* outer pulse ring */
+.btn__ripple::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  transition: none;
+}
+
+/* ────────────────────────
+   CONVEX (relevo externo)
+──────────────────────── */
+.btn--convex {
+  box-shadow:
+    7px 7px 16px var(--shadow-dark),
+    -7px -7px 16px var(--shadow-light);
+}
+
+.btn--convex:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    10px 12px 20px var(--shadow-dark),
+    -7px -7px 16px var(--shadow-light);
+}
+
+.btn--convex:active {
+  transform: scale(0.96);
+  box-shadow:
+    inset 5px 5px 12px var(--shadow-dark),
+    inset -5px -5px 12px var(--shadow-light);
+}
+
+/* ────────────────────────
+   CONCAVE (afundado)
+──────────────────────── */
+.btn--concave {
+  box-shadow:
+    inset 6px 6px 14px var(--shadow-dark),
+    inset -6px -6px 14px var(--shadow-light);
+}
+
+.btn--concave:hover {
+  box-shadow:
+    inset 8px 8px 18px var(--shadow-dark),
+    inset -8px -8px 18px var(--shadow-light);
+}
+
+.btn--concave:active {
+  box-shadow:
+    inset 3px 3px 8px var(--shadow-dark),
+    inset -3px -3px 8px var(--shadow-light);
+}
+
+/* ────────────────────────
+   RIPPLE on :active
+   (aparece à esquerda do texto, igual à imagem 3)
+──────────────────────── */
+.btn:active .btn__ripple {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  transition:
+    opacity   0.01s ease,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn:active .btn__ripple::after {
+  opacity: 0.8;
+  transition: opacity 0.15s ease 0.05s;
+}
+
+.btn:active .btn__ripple::before {
+  opacity: 0.35;
+  transition: opacity 0.15s ease 0.05s;
+}
+
+/* text shifts slightly right when ripple shows */
+.btn:active .btn__text {
+  transform: translateX(24px);
+  transition: transform 0.2s ease;
+}
+
+/* ── entry animation ── */
+.btn {
+  animation: pop .5s cubic-bezier(.22,1,.36,1) both;
+}
+.btn--convex { animation-delay: .05s; }
+.btn--concave { animation-delay: .14s; }
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.88) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
